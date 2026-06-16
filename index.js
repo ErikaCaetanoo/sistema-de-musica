@@ -1,6 +1,7 @@
 import express from "express";
 import Genero from './models/Genero.js';
 import Musica from './models/Musica.js';
+import Album from './models/Album.js';
 
 const app = express();
 const PORT = 3001;
@@ -45,6 +46,14 @@ const genero = await Genero.findByIdAndUpdate(req.params.id, req.body)
 res.render("genero/edtok")
 })
 
+//rota para pesquisar genero por nome
+app.post('/genero/lst', async (req, res) => {
+  const { pesquisar } = req.body;
+  const generos = await Genero.find({
+    nome: new RegExp(pesquisar, 'i')
+  });
+  res.render("genero/lst", { generos });
+})
 
 app.get("/genero/add", (req, res) => {
   res.render("genero/add");
@@ -80,6 +89,14 @@ const musica = await Musica.findByIdAndUpdate(req.params.id, req.body)
 res.render("musica/edtok")
 })
 
+//rota para pesquisar musica por nome
+app.post('/musica/lst', async (req, res) => {
+  const { pesquisar } = req.body;
+  const musicas = await Musica.find({
+    nome: new RegExp(pesquisar, 'i')
+  });
+  res.render("musica/lst", { musicas });
+})
 
 app.get("/musica/add", (req, res) => {
   res.render("musica/add");
@@ -91,6 +108,50 @@ app.post("/musica/add", async (req, res) => {
   await Musica.create({nome, duracao, artista, anoLanc})
   res.render("musica/addok");
 });
+
+//Rotas de albuns
+app.get("/album/lst",  async (req, res) => {
+  const albuns = await Album.find()
+  res.render("album/lst" , {albuns});
+});
+
+//Excluir
+app.get('/album/del/:id', async (req, res) => {
+   const album = await Album.findByIdAndDelete(req.params.id)
+   res.redirect("/album/lst")
+
+})
+
+//Edição
+app.get('/album/edt/:id', async (req, res) => {
+const album = await Album.findById(req.params.id)
+res.render("album/edt", {album})
+})
+app.post('/album/edt/:id', async (req, res) => {
+const album = await Album.findByIdAndUpdate(req.params.id, req.body)
+res.render("album/edtok")
+})
+
+//rota para pesquisar album por nome
+app.post('/album/lst', async (req, res) => {
+  const { pesquisar } = req.body;
+  const albuns = await Album.find({
+    nome: new RegExp(pesquisar, 'i')
+  });
+  res.render("album/lst", { albuns });
+})
+
+app.get("/album/add", (req, res) => {
+  res.render("album/add");
+});
+
+app.post("/album/add", async (req, res) => {
+  const {nome,artista, anoLanc} = req.body;
+   //Salva album no banco de dados (MOngoDB)
+  await Album.create({nome,artista, anoLanc})
+  res.render("album/addok");
+});
+
 
 app.listen(PORT, ()=>{
  console.log(
