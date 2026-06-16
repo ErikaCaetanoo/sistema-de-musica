@@ -1,0 +1,40 @@
+<%- include('../cabecalho.ejs')%>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Lista de Musicas</h2>
+            <a href="/musica/add" class="btn btn-success">+ Novo Música</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Duração</th>
+                        <th>Artista</th>
+                        <th>Ano de lançamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%musicas.forEach(musica => {%>
+                    <tr>
+                        <td><%= musica.nome %></td>
+                        <td><%= musica.duracao %></td>
+                        <td><%= musica.artista %></td>
+                        <td><%= musica.anoLanc %></td>
+                            <td><a href="/musica/del/<%= musica.id %>" class="link"> Excluir </a></td>
+                            <td><a href="/musica/edt/<%= musica.id %>" class="link"> Editar </a></td>
+                    </tr>
+                    <% }) %>
+                    
+                    <tr>
+                    </tr>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../rodape.ejs')%>
